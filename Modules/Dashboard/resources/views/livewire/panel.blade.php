@@ -1,6 +1,4 @@
 <div>
-    <main class="main">
-
         <!-- Hero -->
         <section class="panel hero">
             <div class="hero-content">
@@ -335,5 +333,4 @@
             </a>
         </section>
 
-    </main>
 </div>

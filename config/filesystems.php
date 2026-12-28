@@ -38,7 +38,14 @@ return [
             'report' => false,
         ],
 
+
         'public' => [
+            'driver' => 'local',
+            'root' => public_path(),
+            'visibility' => 'public',
+        ],
+
+        'privet' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
             'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
@@ -46,6 +53,7 @@ return [
             'throw' => false,
             'report' => false,
         ],
+
 
         's3' => [
             'driver' => 's3',

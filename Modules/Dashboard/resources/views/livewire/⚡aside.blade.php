@@ -32,7 +32,7 @@ new class extends Component
 
             <div class="side-group-title">مدیریت</div>
             <ul>
-                <li class="side-item open" >
+                <li class="side-item" wire:current="open">
                     <button type="button" class="side-link" data-submenu>
                         <span class="side-ico"><svg class="ico"><use href="#i-user"/></svg></span>
                         <span class="side-label">مدیریت کاربران</span>
@@ -54,7 +54,7 @@ new class extends Component
                     </a>
                 </li>
 
-                <li class="side-item">
+                <li class="side-item" wire:current="open">
                     <button type="button" class="side-link" data-submenu>
                         <span class="side-ico"><svg class="ico"><use href="#i-book"/></svg></span>
                         <span class="side-label">مدیریت جانبی محصولات</span>
@@ -64,7 +64,7 @@ new class extends Component
                     </button>
                     <ul class="side-sub">
                         <li><a href="{{route('admin.category-management')}}" wire:navigate wire:current="active">دسته بندی ها</a></li>
-                        <li><a href="#">نوشتن مقاله</a></li>
+                        <li><a href="{{route('admin.brand')}}" wire:navigate wire:current="active">برند</a></li>
                         <li><a href="#">دسته‌بندی‌ها</a></li>
                     </ul>
                 </li>
