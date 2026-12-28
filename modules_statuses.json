@@ -1,5 +1,17 @@
 {
     "Auth": true,
     "Dashboard": true,
-    "User": true
+    "User": true,
+    "Category": true,
+    "Brand": true,
+    "Guaranty": true,
+    "Color": true,
+    "Role": true,
+    "Permission": true,
+    "Product": true,
+    "ProductPrice": true,
+    "ProductProperty": true,
+    "CategoryProperty": true,
+    "ProductGallery": true,
+    "Order": true
 }

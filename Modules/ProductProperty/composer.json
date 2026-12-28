@@ -1,0 +1,30 @@
+{
+    "name": "nwidart/productproperty",
+    "description": "",
+    "authors": [
+        {
+            "name": "Nicolas Widart",
+            "email": "n.widart@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\ProductProperty\\": "app/",
+            "Modules\\ProductProperty\\Database\\Factories\\": "database/factories/",
+            "Modules\\ProductProperty\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\ProductProperty\\Tests\\": "tests/"
+        }
+    }
+}

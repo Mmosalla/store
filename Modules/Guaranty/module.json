@@ -1,0 +1,11 @@
+{
+    "name": "Guaranty",
+    "alias": "guaranty",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Guaranty\\Providers\\GuarantyServiceProvider"
+    ],
+    "files": []
+}

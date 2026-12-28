@@ -1,0 +1,30 @@
+{
+    "name": "nwidart/categoryproperty",
+    "description": "",
+    "authors": [
+        {
+            "name": "Nicolas Widart",
+            "email": "n.widart@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\CategoryProperty\\": "app/",
+            "Modules\\CategoryProperty\\Database\\Factories\\": "database/factories/",
+            "Modules\\CategoryProperty\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\CategoryProperty\\Tests\\": "tests/"
+        }
+    }
+}

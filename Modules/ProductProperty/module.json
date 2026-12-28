@@ -1,0 +1,11 @@
+{
+    "name": "ProductProperty",
+    "alias": "productproperty",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\ProductProperty\\Providers\\ProductPropertyServiceProvider"
+    ],
+    "files": []
+}

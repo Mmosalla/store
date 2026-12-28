@@ -1,0 +1,11 @@
+{
+    "name": "CategoryProperty",
+    "alias": "categoryproperty",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\CategoryProperty\\Providers\\CategoryPropertyServiceProvider"
+    ],
+    "files": []
+}
