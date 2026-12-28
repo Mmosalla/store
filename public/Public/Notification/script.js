@@ -1,12 +1,11 @@
-<!-- ============ Toast System ============ -->
-(function ($) {
+(function($) {
     'use strict';
 
     const ICONS = {
         success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
-        error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+        error:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
         warning: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
-        info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
+        info:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
     };
 
     const CLOSE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
@@ -18,7 +17,7 @@
      * @param {Object} options
      * @returns {Object} { $el, close }
      */
-    $.toast = function (options) {
+    $.toast = function(options) {
         const defaults = {
             type: 'info',           // success | error | warning | info
             title: '',              // عنوان (اختیاری)
@@ -80,7 +79,7 @@
         $container.append($toast);
 
         // ============ Animate In ============
-        requestAnimationFrame(function () {
+        requestAnimationFrame(function() {
             $toast.addClass('toast-show');
         });
 
@@ -116,7 +115,7 @@
                 timeoutId = null;
             }
             $toast.addClass('closing').removeClass('toast-show');
-            setTimeout(function () {
+            setTimeout(function() {
                 $toast.remove();
                 if (!$container.children().length) {
                     $container.remove();
@@ -127,100 +126,102 @@
         // ============ Events ============
         scheduleClose();
 
-        $toast.on('click', '.toast-close', function (e) {
+        $toast.on('click', '.toast-close', function(e) {
             e.stopPropagation();
             close();
         });
 
-        $toast.on('mouseenter', function () {
+        $toast.on('mouseenter', function() {
             if (opts.duration <= 0) return;
             pauseTimer();
             $toast.find('.toast-progress-bar').css('animation-play-state', 'paused');
         });
 
-        $toast.on('mouseleave', function () {
+        $toast.on('mouseleave', function() {
             if (opts.duration <= 0) return;
             resumeTimer();
             $toast.find('.toast-progress-bar').css('animation-play-state', 'running');
         });
 
-        return {$el: $toast, close: close};
+        return { $el: $toast, close: close };
     };
 
     // ============ Convenience Methods ============
-    $.toast.success = function (message, options) {
-        return $.toast($.extend({type: 'success', message: message}, options));
+    $.toast.success = function(message, options) {
+        return $.toast($.extend({ type: 'success', message: message }, options));
     };
-    $.toast.error = function (message, options) {
-        return $.toast($.extend({type: 'error', message: message}, options));
+    $.toast.error = function(message, options) {
+        return $.toast($.extend({ type: 'error', message: message }, options));
     };
-    $.toast.warning = function (message, options) {
-        return $.toast($.extend({type: 'warning', message: message}, options));
+    $.toast.warning = function(message, options) {
+        return $.toast($.extend({ type: 'warning', message: message }, options));
     };
-    $.toast.info = function (message, options) {
-        return $.toast($.extend({type: 'info', message: message}, options));
+    $.toast.info = function(message, options) {
+        return $.toast($.extend({ type: 'info', message: message }, options));
+    };
+    // ============ Confirm Toast ============
+    $.toast.confirm = function(message, options) {
+
+        const defaults = {
+            title: 'تأیید عملیات',
+            confirmText: 'بله، حذف کن',
+            cancelText: 'انصراف',
+            onConfirm: function() {},
+            onCancel: function() {}
+        };
+
+        const opts = $.extend({}, defaults, options);
+
+        const toast = $.toast({
+            type: 'warning',
+            title: opts.title,
+            message: message,
+            duration: 0,
+            progress: false,
+            closable: true
+        });
+
+        const $actions = $('<div class="toast-actions"></div>');
+
+        const $confirm = $('<button>', {
+            type: 'button',
+            class: 'toast-action-btn toast-confirm-btn',
+            text: opts.confirmText
+        });
+
+        const $cancel = $('<button>', {
+            type: 'button',
+            class: 'toast-action-btn toast-cancel-btn',
+            text: opts.cancelText
+        });
+
+        $actions.append($confirm, $cancel);
+
+        toast.$el.find('.toast-content').append($actions);
+
+        // تأیید
+        $confirm.on('click', function(e) {
+            e.stopPropagation();
+
+            $confirm.prop('disabled', true);
+            $cancel.prop('disabled', true);
+
+            toast.close();
+
+            opts.onConfirm();
+        });
+
+        // انصراف
+        $cancel.on('click', function(e) {
+            e.stopPropagation();
+
+            toast.close();
+
+            opts.onCancel();
+        });
+
+        return toast;
     };
 
 })(jQuery);
 
-<!-- ============ Demo Logic ============ -->
-// موقعیت فعلی
-let currentPosition = 'top-left';
-
-document.querySelectorAll('#positionGrid .demo-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-        document.querySelectorAll('#positionGrid .demo-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentPosition = btn.dataset.position;
-        $.toast.info('موقعیت به "' + btn.textContent + '" تغییر کرد', {position: currentPosition});
-    });
-});
-
-// override برای اعمال موقعیت انتخاب‌شده
-const origToast = $.toast;
-const origSuccess = $.toast.success;
-const origError = $.toast.error;
-const origWarning = $.toast.warning;
-const origInfo = $.toast.info;
-
-$.toast = function (options) {
-    options = options || {};
-    if (!options.position) options.position = currentPosition;
-    return origToast(options);
-};
-$.toast.success = function (m, o) {
-    o = o || {};
-    if (!o.position) o.position = currentPosition;
-    return origSuccess(m, o);
-};
-$.toast.error = function (m, o) {
-    o = o || {};
-    if (!o.position) o.position = currentPosition;
-    return origError(m, o);
-};
-$.toast.warning = function (m, o) {
-    o = o || {};
-    if (!o.position) o.position = currentPosition;
-    return origWarning(m, o);
-};
-$.toast.info = function (m, o) {
-    o = o || {};
-    if (!o.position) o.position = currentPosition;
-    return origInfo(m, o);
-};
-
-// انفجار
-function triggerAll() {
-    $.toast.success('اولین پیام موفقیت', {title: 'موفق', duration: 5000});
-    setTimeout(() => $.toast.error('خطای شبکه', {title: 'خطا', duration: 5000}), 200);
-    setTimeout(() => $.toast.warning('هشدار مهم', {title: 'هشدار', duration: 5000}), 400);
-    setTimeout(() => $.toast.info('اطلاع‌رسانی', {title: 'اطلاع', duration: 5000}), 600);
-}
-
-// خوش‌آمد
-setTimeout(() => {
-    $.toast.info('این یک Toast نمونه است — موس را روی آن نگه دار تا متوقف شود', {
-        title: 'خوش آمدید',
-        duration: 6000
-    });
-}, 800);

@@ -5,7 +5,7 @@
     <script src="{{asset('Panel/User/script.js')}}"></script>
     @endassets
     @include('dashboard::components.layouts.loader')
-    <main class="main">
+
         <section class="panel">
 
             <div class="panel-head">
@@ -106,7 +106,6 @@
 
         </section>
 
-    </main>
 </div>
 @script
 <script>

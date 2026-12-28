@@ -27,12 +27,7 @@ new class extends Component
                         <span class="side-label">داشبورد</span>
                     </a>
                 </li>
-                <li class="side-item">
-                    <a href="#" class="side-link">
-                        <span class="side-ico"><svg class="ico"><use href="#i-chart"/></svg></span>
-                        <span class="side-label">گزارش‌ها</span>
-                    </a>
-                </li>
+
             </ul>
 
             <div class="side-group-title">مدیریت</div>
@@ -62,13 +57,13 @@ new class extends Component
                 <li class="side-item">
                     <button type="button" class="side-link" data-submenu>
                         <span class="side-ico"><svg class="ico"><use href="#i-book"/></svg></span>
-                        <span class="side-label">مدیریت مجله</span>
+                        <span class="side-label">مدیریت جانبی محصولات</span>
                         <svg class="ico side-caret">
                             <use href="#i-angle-down"/>
                         </svg>
                     </button>
                     <ul class="side-sub">
-                        <li><a href="#">همه مقالات</a></li>
+                        <li><a href="{{route('admin.category-management')}}" wire:navigate wire:current="active">دسته بندی ها</a></li>
                         <li><a href="#">نوشتن مقاله</a></li>
                         <li><a href="#">دسته‌بندی‌ها</a></li>
                     </ul>

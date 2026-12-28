@@ -363,3 +363,46 @@ body {
     display: inline-block;
 }
 .demo-note strong { color: var(--text); }
+    /* Confirm Toast Actions */
+    .toast-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+        flex-wrap: wrap;
+    }
+
+    .toast-action-btn {
+        border: 1px solid transparent;
+        border-radius: 8px;
+        padding: 6px 14px;
+        font-family: inherit;
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .toast-confirm-btn {
+        background: rgba(239, 68, 68, 0.15);
+        border-color: rgba(239, 68, 68, 0.35);
+        color: #ef4444;
+    }
+
+    .toast-confirm-btn:hover {
+        background: rgba(239, 68, 68, 0.28);
+    }
+
+    .toast-cancel-btn {
+        background: rgba(148, 167, 188, 0.1);
+        border-color: rgba(148, 167, 188, 0.25);
+        color: var(--text);
+    }
+
+    .toast-cancel-btn:hover {
+        background: rgba(148, 167, 188, 0.2);
+    }
+
+    .toast-action-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }

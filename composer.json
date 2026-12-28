@@ -41,7 +41,8 @@
     },
     "autoload-dev": {
         "files" : [
-            "Modules/Auth/app/Helpers/SendwithMelipayamak.php"
+            "Modules/Auth/app/Helpers/SendwithMelipayamak.php",
+            "Modules/Category/app/Helpers/helpers.php"
         ],
         "psr-4": {
             "Tests\\": "tests/"
