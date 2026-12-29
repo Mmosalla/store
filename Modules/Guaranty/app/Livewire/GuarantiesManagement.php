@@ -15,40 +15,36 @@ use Modules\Guaranty\Models\Guaranty;
 
 class GuarantiesManagement extends Component
 {
-    use WithPagination, WithFileUploads;
+    use WithPagination;
 
     public $EditIndex;
 
     public $search;
 
     public $title;
-    public $image;
 
-    public function createBrand(): void
+
+    public function createGuaranty(): void
     {
         $this->validate([
             'title' => [
                 'required',
                 'unique:brands,title',
             ],
-            'image' => 'required|mimes:jpeg,jpg,png,gif,webp,image|max:2024',
         ]);
-        $image_name = $this->image->hashName();
-        $this->image->storeAs('Images/Brands/', $image_name, 'public');
-        \Modules\Brand\Models\Brand::query()->create([
+        Guaranty::query()->create([
             'title' => $this->title,
             'slug' => make_slug($this->title),
-            'image' => $image_name,
         ]);
-        $this->reset(['title', 'image']);
-        $this->dispatch('brandCreated', message: 'برند با موفقیت ساخته شد');
+        $this->reset(['title']);
+        $this->dispatch('guarantyCreated', message: 'گارانتی با موفقیت ساخته شد');
     }
 
-    public function editBrand($brandId): void
+    public function editGuaranty($guarantyId): void
     {
-        $this->EditIndex = $brandId;
-        $brand = \Modules\Brand\Models\Brand::query()->findOrFail($brandId);
-        $this->title = $brand->title;
+        $this->EditIndex = $guarantyId;
+        $guaranty = Guaranty::query()->findOrFail($guarantyId);
+        $this->title = $guaranty->title;
     }
 
     public function updateGuaranty(): void

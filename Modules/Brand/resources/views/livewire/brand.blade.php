@@ -193,17 +193,17 @@
 @script
 <script>
 
-    $wire.on('categoryUpdated', (event) => {
+    $wire.on('brandUpdated', (event) => {
         $.toast.success(event.message, {
             duration: 8000
         });
     });
-    $wire.on('categoryCreated', (event) => {
+    $wire.on('brandCreated', (event) => {
         $.toast.success(event.message, {
             duration: 8000
         });
     });
-    $wire.on('categoryNotFound', (event) => {
+    $wire.on('brandNotFound', (event) => {
         $.toast.error(event.message, {
             duration: 8000
         });

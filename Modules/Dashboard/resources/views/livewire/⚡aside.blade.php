@@ -65,7 +65,7 @@ new class extends Component
                     <ul class="side-sub">
                         <li><a href="{{route('admin.category-management')}}" wire:navigate wire:current="active">دسته بندی ها</a></li>
                         <li><a href="{{route('admin.brand')}}" wire:navigate wire:current="active">برند</a></li>
-                        <li><a href="#">دسته‌بندی‌ها</a></li>
+                        <li><a href="{{route('admin.guaranties')}}" wire:navigate wire:current="active">گارانتی</a></li>
                     </ul>
                 </li>
 
