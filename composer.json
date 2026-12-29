@@ -18,7 +18,8 @@
         "mhmiton/laravel-modules-livewire": "^7.0",
         "nwidart/laravel-modules": "^13.6",
         "shetabit/payment": "^7.0",
-        "spatie/laravel-permission": "^8.6"
+        "spatie/laravel-permission": "^8.6",
+        "wireui/wireui": "^2.6"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",

@@ -66,6 +66,7 @@ new class extends Component
                         <li><a href="{{route('admin.category-management')}}" wire:navigate wire:current="active">دسته بندی ها</a></li>
                         <li><a href="{{route('admin.brand')}}" wire:navigate wire:current="active">برند</a></li>
                         <li><a href="{{route('admin.guaranties')}}" wire:navigate wire:current="active">گارانتی</a></li>
+                        <li><a href="{{route('admin.colors')}}" wire:navigate wire:current="active">رنگ</a></li>
                     </ul>
                 </li>
 

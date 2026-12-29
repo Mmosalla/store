@@ -2,5 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use Modules\Color\Http\Controllers\ColorController;
+use Modules\Color\Livewire\ColorManagement;
 
-Route::resource('colors', ColorController::class)->names('color');
+Route::prefix('/admin')
+    ->get('/colors', ColorManagement::class)
+    ->name('admin.colors');
